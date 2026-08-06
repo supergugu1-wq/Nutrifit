@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Acompanhamento alimentar flexível de 30 dias para emagrecimento ou ganho de massa." />
+  <title>NutriFit 30 Dias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio">Nutri<span>Fit</span></a>
+      <nav>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#acompanhamento">30 dias</a>
+        <a href="#refeicoes">Refeições</a>
+        <a href="#suplementos">Suplementos</a>
+      </nav>
+      <button id="resetBtn" class="btn btn-ghost">Reiniciar dados</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">ALIMENTAÇÃO FLEXÍVEL E SUSTENTÁVEL</span>
+          <h1>Seu acompanhamento alimentar completo por 30 dias</h1>
+          <p>Planeje refeições, controle calorias, água, peso e suplementos sem dietas extremas. O foco é criar consistência e facilitar a rotina.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calculadora">Calcular minha meta</a>
+            <a class="btn btn-secondary" href="#acompanhamento">Iniciar desafio</a>
+          </div>
+          <div class="trust-row">
+            <span>✓ Sem alimentos proibidos</span>
+            <span>✓ Metas personalizadas</span>
+            <span>✓ Progresso salvo</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="mock-card">
+            <div class="mock-header">
+              <div><small>Meta diária</small><strong id="heroCalories">2.000 kcal</strong></div>
+              <span class="badge">Dia <b id="heroDay">1</b>/30</span>
+            </div>
+            <div class="progress-ring"><span id="heroProgress">0%</span></div>
+            <div class="mini-stats">
+              <div><small>Água</small><b id="heroWater">0 / 2,5 L</b></div>
+              <div><small>Refeições</small><b id="heroMeals">0 / 6</b></div>
+              <div><small>Suplementos</small><b id="heroSupps">0 / 0</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculadora" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">PASSO 1</span>
+          <h2>Calcule sua meta diária</h2>
+          <p>Estimativa educativa baseada em peso, altura, idade, sexo, nível de atividade e objetivo.</p>
+        </div>
+
+        <div class="card calculator-card">
+          <form id="profileForm" class="form-grid">
+            <label>Nome
+              <input id="name" type="text" placeholder="Seu nome" />
+            </label>
+            <label>Sexo biológico
+              <select id="sex">
+                <option value="male">Masculino</option>
+                <option value="female">Feminino</option>
+              </select>
+            </label>
+            <label>Idade
+              <input id="age" type="number" min="14" max="100" value="30" required />
+            </label>
+            <label>Peso atual (kg)
+              <input id="weight" type="number" min="35" max="300" step="0.1" value="80" required />
+            </label>
+            <label>Altura (cm)
+              <input id="height" type="number" min="130" max="230" value="175" required />
+            </label>
+            <label>Peso desejado (kg)
+              <input id="targetWeight" type="number" min="35" max="300" step="0.1" value="72" required />
+            </label>
+            <label>Nível de atividade
+              <select id="activity">
+                <option value="1.2">Sedentário</option>
+                <option value="1.375">Levemente ativo</option>
+                <option value="1.55" selected>Moderadamente ativo</option>
+                <option value="1.725">Muito ativo</option>
+                <option value="1.9">Extremamente ativo</option>
+              </select>
+            </label>
+            <label>Objetivo
+              <select id="goal">
+                <option value="lose">Emagrecer</option>
+                <option value="maintain">Manter peso</option>
+                <option value="gain">Ganhar massa</option>
+              </select>
+            </label>
+            <button class="btn btn-primary full" type="submit">Calcular e salvar metas</button>
+          </form>
+
+          <div class="results-grid">
+            <article><span>Calorias/dia</span><strong id="calorieResult">—</strong></article>
+            <article><span>Proteína/dia</span><strong id="proteinResult">—</strong></article>
+            <article><span>Água/dia</span><strong id="waterResult">—</strong></article>
+            <article><span>IMC atual</span><strong id="bmiResult">—</strong></article>
+          </div>
+          <p class="notice">As metas são estimativas gerais e não substituem acompanhamento de nutricionista ou médico, especialmente em caso de doenças, gestação, uso de medicamentos ou transtornos alimentares.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="acompanhamento" class="section alt">
+      <div class="container">
+        <div class="section-heading row-heading">
+          <div>
+            <span class="eyebrow">PASSO 2</span>
+            <h2>Acompanhamento diário — 30 dias</h2>
+          </div>
+          <div class="day-controls">
+            <button id="prevDay" class="icon-btn">←</button>
+            <strong>Dia <span id="currentDayLabel">1</span> de 30</strong>
+            <button id="nextDay" class="icon-btn">→</button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card daily-summary">
+            <h3>Resumo do dia</h3>
+            <div class="summary-stats">
+              <div><span>Consumidas</span><strong id="consumedCalories">0 kcal</strong></div>
+              <div><span>Meta</span><strong id="dailyGoalCalories">2.000 kcal</strong></div>
+              <div><span>Restantes</span><strong id="remainingCalories">2.000 kcal</strong></div>
+            </div>
+            <div class="bar"><div id="calorieBar"></div></div>
+            <label class="weight-entry">Peso de hoje (kg)
+              <div><input id="dailyWeight" type="number" step="0.1" placeholder="Ex.: 79,4"><button id="saveWeight" class="btn btn-secondary" type="button">Salvar</button></div>
+            </label>
+          </div>
+
+          <div class="card water-card">
+            <h3>Água do dia</h3>
+            <div class="water-visual"><span id="waterLiters">0,0 L</span><small>de <b id="waterGoalLabel">2,5 L</b></small></div>
+            <div class="water-buttons">
+              <button class="water-add" data-ml="250">+250 ml</button>
+              <button class="water-add" data-ml="500">+500 ml</button>
+              <button id="waterUndo">Desfazer</button>
+            </div>
+            <div class="bar"><div id="waterBar"></div></div>
+          </div>
+        </div>
+
+        <div id="refeicoes" class="card meals-card">
+          <div class="card-title-row">
+            <div><h3>Refeições do dia</h3><p>Você pode comer de forma flexível. Registre o que realmente consumiu.</p></div>
+            <button id="addMealBtn" class="btn btn-secondary">+ Nova refeição</button>
+          </div>
+          <div id="mealsList" class="meal-list"></div>
+        </div>
+
+        <div id="suplementos" class="card supplement-card">
+          <div class="card-title-row">
+            <div><h3>Suplementos opcionais</h3><p>Registre apenas os suplementos que você já usa ou que foram orientados por um profissional.</p></div>
+            <button id="addSupplementBtn" class="btn btn-secondary">+ Adicionar suplemento</button>
+          </div>
+          <div id="supplementList" class="supplement-list"></div>
+          <p class="notice">Suplementos não substituem refeições. Não inicie creatina, termogênicos, pré-treinos ou outros produtos sem verificar contraindicações e orientação adequada.</p>
+        </div>
+
+        <div class="card habits-card">
+          <h3>Checklist de hábitos</h3>
+          <div id="habitsList" class="habit-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">ESTRATÉGIA FLEXÍVEL</span><h2>Como montar as refeições sem desistir</h2></div>
+        <div class="tips-grid">
+          <article class="tip-card"><b>1</b><h3>Proteína em todas as refeições</h3><p>Ovos, carnes, peixes, leite, iogurte, queijo, feijão, lentilha ou tofu.</p></article>
+          <article class="tip-card"><b>2</b><h3>Inclua o que você gosta</h3><p>Reserve parte das calorias para alimentos preferidos, sem transformar a dieta em punição.</p></article>
+          <article class="tip-card"><b>3</b><h3>Priorize volume</h3><p>Frutas, legumes, verduras, sopas e alimentos ricos em fibras ajudam na saciedade.</p></article>
+          <article class="tip-card"><b>4</b><h3>Planeje, não proíba</h3><p>Pizza, hambúrguer e doces podem entrar ocasionalmente, desde que contabilizados na meta diária.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="mealModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="mealModal">×</button>
+      <h3>Adicionar refeição</h3>
+      <form id="mealForm">
+        <label>Nome da refeição<input id="mealName" required placeholder="Ex.: Café da manhã"></label>
+        <label>Alimentos<input id="mealFoods" required placeholder="Ex.: 2 ovos, pão e café"></label>
+        <label>Calorias estimadas<input id="mealCalories" type="number" min="0" required placeholder="Ex.: 450"></label>
+        <label>Proteína estimada (g)<input id="mealProtein" type="number" min="0" placeholder="Ex.: 28"></label>
+        <button class="btn btn-primary" type="submit">Adicionar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="supplementModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="supplementModal">×</button>
+      <h3>Adicionar suplemento</h3>
+      <form id="supplementForm">
+        <label>Suplemento<input id="supplementName" required placeholder="Ex.: Creatina"></label>
+        <label>Dose usada<input id="supplementDose" required placeholder="Ex.: 3 g"></label>
+        <label>Horário<input id="supplementTime" type="time"></label>
+        <button class="btn btn-primary" type="submit">Adicionar</button>
+      </form>
+    </div>
+  </div>
+
+  <footer><div class="container"><strong>NutriFit 30 Dias</strong><p>Ferramenta educativa de organização alimentar. Não substitui avaliação profissional.</p></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
